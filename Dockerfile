@@ -7,7 +7,7 @@ RUN groupadd -r genuser && \
     mkdir /home/genuser && \
     chmod -R 777 /home/genuser && \
     apt-get update && \
-    apt-get install -y --no-install-recommends curl samtools zip && \
+    apt-get install -y --no-install-recommends curl procps samtools zip && \
     rm -rf /var/lib/apt/lists/*
 
 COPY . /app
