@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Include ISA assay table names in runsheet filenames when multiple assays match. Amplicon filenames use target regions.
+- Prevent FastQC `% Dups` calculation from altering other QC metrics.
 
 ## [1.3.13]
 

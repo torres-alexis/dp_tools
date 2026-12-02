@@ -31,6 +31,21 @@ class MultiQCTargetSection:
     jsonTarget: list[str] | Literal[False]
 
 
+def _merge_fastqc_duplication_percentages(
+    samplewise: pd.DataFrame, full: pd.DataFrame, section_name: str
+) -> pd.DataFrame:
+    stats = full.xs(
+        key=(section_name, "multiqc_fastqc", "general_stats"), axis="columns"
+    ).xs(key=section_name, axis="rows", level="name")
+    if "total_deduplicated_percentage" in stats:
+        duplicates = 100 - stats["total_deduplicated_percentage"]
+    else:
+        duplicates = stats["percent_duplicates"]
+    return samplewise.merge(
+        duplicates.rename("% Dups"), left_index=True, right_index=True
+    )
+
+
 class MetricsExtractor:
     # Class Attributes
     metrics: pd.DataFrame = pd.DataFrame()
@@ -451,40 +466,9 @@ class MetricsExtractor:
                     )
 
                     # % Dups
-                    try:
-                        df_samplewise = 100 - df_samplewise.merge(
-                            (
-                                df_full.xs(
-                                    key=(
-                                        section_name,
-                                        "multiqc_fastqc",
-                                        "general_stats",
-                                    ),
-                                    axis="columns",
-                                ).xs(key=(section_name), axis="rows", level="name")[
-                                    "total_deduplicated_percentage"
-                                ]
-                            ).rename("% Dups"),
-                            left_index=True,
-                            right_index=True,
-                        )
-                    except:  # Sometimes key names are different
-                        df_samplewise = df_samplewise.merge(
-                            (
-                                df_full.xs(
-                                    key=(
-                                        section_name,
-                                        "multiqc_fastqc",
-                                        "general_stats",
-                                    ),
-                                    axis="columns",
-                                ).xs(key=(section_name), axis="rows", level="name")[
-                                    "percent_duplicates"
-                                ]
-                            ).rename("% Dups"),
-                            left_index=True,
-                            right_index=True,
-                        )
+                    df_samplewise = _merge_fastqc_duplication_percentages(
+                        df_samplewise, df_full, section_name
+                    )
 
                     # Mean %GC
                     try:
