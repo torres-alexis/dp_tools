@@ -266,7 +266,6 @@ def isa_to_runsheet(
     assay_table_paths, assay_table_indices = get_assay_table_path(
         ISAarchive=isaArchive, configuration=probe_configuration
     )
-    # Check if there are multiple valid assays. If there are, add the assay path to the runsheet file name 
     multiple_valid_assays = len(assay_table_paths) > 1
 
     # Iterate over all paths and process the data
@@ -646,7 +645,10 @@ def isa_to_runsheet(
 
             # Construct filename using the determined tech type (if found)
             output_fn = f"{accession}_amplicon{tech_type_suffix}_v{config_version}_runsheet.csv"
-        # Handle other config types (e.g., bulkRNASeq, methylSeq)
+        elif multiple_valid_assays:
+            output_fn = (
+                f"{accession}_{assay_table_path.stem}_{config_name}_v{config_version}_runsheet.csv"
+            )
         else:
             output_fn = f"{accession}_{config_name}_v{config_version}_runsheet.csv"
 
