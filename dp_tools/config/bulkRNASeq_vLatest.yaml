@@ -1,6 +1,6 @@
 # TOP LEVEL
 NAME: "bulkRNASeq"
-VERSION: "5"
+VERSION: "6"
 
 # anchors for reuse
 _anchors:
@@ -62,6 +62,16 @@ Staging:
             Indicates is ERCC spike-in has been added. This can be automatically
             determined from the ISA archive as well based on 'Study Protocol Name' and 'Study Protocol Type'
           Example: 'TRUE'
+
+        - ISA Field Name:
+            - Parameter Value[Spike-in Mix Number]
+            - Parameter Value[spike-in mix number]
+          ISA Table Source: Assay
+          Runsheet Column Name: ERCC_mix
+          Optional: true
+          Processing Usage: >-
+            ERCC spike-in mix reported for each sample in the ISA assay table.
+          Example: Mix 1
 
         - ISA Field Name: 
             - Characteristics[Organism]

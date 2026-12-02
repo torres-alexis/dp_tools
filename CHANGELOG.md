@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.3.14]
 
+### Added
+
+- `bulkRNASeq` config v6: `ERCC_mix` maps from ISA `Parameter Value[Spike-in Mix Number]`
+
+### Changed
+
+- `bulkRNASeq` Latest now aliases v6
+
 ### Fixed
 
 - Include ISA assay table names in runsheet filenames when multiple assays match. Amplicon filenames use target regions.
