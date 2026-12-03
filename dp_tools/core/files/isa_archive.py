@@ -24,6 +24,13 @@ ISA_INVESTIGATION_HEADERS = {
 }
 
 
+def read_isa_table(path: Path) -> pd.DataFrame:
+    """Read ISA table values as text, treating empty cells as missing."""
+    return pd.read_csv(
+        path, sep="\t", dtype=str, keep_default_na=False, na_values=[""]
+    )
+
+
 def fetch_isa_files(ISAarchive: Path) -> set[Path]:
     temp_dir = tempfile.mkdtemp()
     log.debug(f"Extracting ISA Archive to temp directory: {temp_dir}")

@@ -110,7 +110,7 @@ class DataSystem:
         :type runsheet_path: Path
         """
         log.info(f"Loading dataset from {runsheet_path}")
-        df = pd.read_csv(runsheet_path)
+        df = pd.read_csv(runsheet_path, converters={"Sample Name": str})
 
         # Parse runsheet name
         runsheet_meta = DataSystem.parse_runsheet_name(runsheet_path.name)

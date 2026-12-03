@@ -292,16 +292,12 @@ def isa_to_runsheet(
         with open(assay_table_path, 'r') as f:
             first_line = f.readline().strip()
 
-        a_table = pd.read_csv(
-            assay_table_path,
-            sep="\t",
-            dtype=str
-        )
+        a_table = isa_archive.read_isa_table(assay_table_path)
 
         [s_file] = (
             f for f in isa_archive.fetch_isa_files(isaArchive) if f.name.startswith("s_")
         )
-        s_table = pd.read_csv(s_file, sep="\t", dtype=str)
+        s_table = isa_archive.read_isa_table(s_file)
         df_merged = s_table.merge(a_table, on="Sample Name").set_index(
             "Sample Name", drop=True
         )

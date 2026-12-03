@@ -1553,7 +1553,14 @@ def check_sample_in_multiqc_report(
     """
     # Load multiQC sources table and retrieve set of samples
     [sources_table] = multiqc_report_path.glob("**/multiqc_sources.txt")
-    multiQC_samples = list(pd.read_csv(sources_table, sep="\t")["Sample Name"])
+    multiQC_samples = pd.read_csv(
+        sources_table,
+        sep="\t",
+        usecols=["Sample Name"],
+        dtype=str,
+        keep_default_na=False,
+        na_values=[""],
+    )["Sample Name"].dropna().tolist()
 
     # Transform multiQC samples using name_reformat_func
     reformatted_multiQC_samples = [name_reformat_func(s) for s in multiQC_samples]

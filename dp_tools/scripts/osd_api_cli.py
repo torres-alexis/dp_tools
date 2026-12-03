@@ -11,7 +11,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import click
 from loguru import logger
-import pandas as pd
 
 from dp_tools.glds_api import commons, isa
 from dp_tools.core.files import isa_archive
@@ -258,7 +257,9 @@ def get_samples(osd_id, output, table_index, interactive):
             f"(or -i / --interactive to choose at a prompt)."
         )
 
-    samples = [s.strip() for s in pd.read_csv(target_file, sep="\t")["Sample Name"]]
+    samples = isa_archive.read_isa_table(target_file)["Sample Name"].str.strip()
+    if samples.isna().any() or samples.eq("").any():
+        raise click.ClickException(f"Empty Sample Name in {target_file.name}.")
 
     logger.info(f"Found {len(samples)} samples. Outputting to {output}.")
     with open(output, "w") as f:
