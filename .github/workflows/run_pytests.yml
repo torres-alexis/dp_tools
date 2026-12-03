@@ -28,13 +28,19 @@ jobs:
       - name: Check out pipeline code
         uses: actions/checkout@v2
 
-      - name: Install conda
-        uses: nf-core/setup-nextflow@v1.1.0
+      - name: Set up Conda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          miniforge-version: latest
+          activate-environment: dp-tools-test
+          python-version: "3.11"
+          channels: conda-forge,bioconda
+          channel-priority: strict
 
       - name: Install dp_tools
+        shell: bash -el {0}
         run: |
-          conda install -c conda-forge -c bioconda python=3.11 pytest samtools
-          export PATH=/usr/share/miniconda/bin:$PATH
+          conda install -y pytest samtools
           git clone -b  NF_RCP-F  --depth=1 https://github.com/J-81/test-datasets-extended.git --single-branch # Test assets for NF_RCP-F
           cd test-datasets-extended
           git remote set-branches --add origin NF_AGILE1CH # Test assets for NF_AGILE1CH
